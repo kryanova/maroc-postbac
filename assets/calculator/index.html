@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculatrice scientifique · Maroc Post-Bac</title>
+  <meta name="description" content="Calculatrice scientifique et graphique intégrée à Maroc Post-Bac.">
+  <!-- CSP hashes cover the two inline scripts below byte-for-byte (LF-normalized by the HTML parser). Recompute if either changes. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XpQg0CSjQge+3jqeR/xQJw21xvwItEclXC7pnn3gA9o=' 'sha256-sKR7KSZlGSVF5NU5uSqednjZRjWZ17Z3cHI//NmeGQs='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="brand.css">
+  <script src="vendor/math.js"></script>
+  <script type="importmap">
+    { "imports": { "mathjs": "./vendor/mathjs.js" } }
+  </script>
+  <script>
+    // Set theme before paint to avoid a flash.
+    try {
+      const t = localStorage.getItem('mpbCalculator:theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+  <header class="top">
+    <h1>Calculatrice scientifique</h1>
+    <div class="top-actions">
+      <button id="theme" class="pill" aria-label="Changer le thème">Thème</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="glass calc" aria-label="Calculatrice">
+      <div class="display">
+        <div class="annun" aria-hidden="true"><span id="an-angle" class="on">DEG</span><span id="an-mem">M</span></div>
+        <label class="sr" for="expr">Expression</label>
+        <input id="expr" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+               inputmode="text" placeholder="Saisissez ou composez une expression" aria-describedby="result">
+        <output id="result" class="result" aria-live="polite">0</output>
+        <p class="defined" id="defined" hidden></p>
+      </div>
+      <div class="memrow" id="memrow" role="group" aria-label="Mémoire"></div>
+      <div class="keys" id="keys" role="group" aria-label="Clavier"></div>
+      <p class="hint">Entrée = calculer · Échap = effacer · Alt+1–4 = mémoire</p>
+    </section>
+
+    <section class="glass sci" id="sci" aria-label="Fonctions scientifiques">
+      <div class="seg" id="angle" role="radiogroup" aria-label="Mode angulaire"></div>
+      <div id="scikeys"></div>
+    </section>
+
+    <aside class="glass history" aria-label="Historique">
+      <div class="hist-head">
+        <h2>Historique</h2>
+        <span class="hist-tools" id="histtools"></span>
+      </div>
+      <ol id="history"></ol>
+      <p class="empty" id="histempty">Vos calculs apparaîtront ici. Sélectionnez-en un pour le réutiliser.</p>
+    </aside>
+  </main>
+
+  <section class="glass tools" aria-label="Outils">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div id="panel"></div>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

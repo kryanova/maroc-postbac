@@ -1,0 +1,8 @@
+{
+  "name": "maroc-postbac/platform",
+  "description": "Orientation et inscriptions post-bac au Maroc",
+  "license": "proprietary",
+  "type": "project",
+  "require": { "php": ">=8.0", "phpmailer/phpmailer": "^6.9" },
+  "config": { "sort-packages": true }
+}
