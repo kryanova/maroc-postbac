@@ -1,4 +1,13 @@
 <?php
+$launchDate = new DateTimeImmutable("2027-01-02T00:00:00+01:00");
+$moroccoNow = new DateTimeImmutable("now", new DateTimeZone("Africa/Casablanca"));
+
+if ($moroccoNow < $launchDate) {
+    header("Cache-Control: no-store");
+    header("Location: coming-soon/index.html", true, 302);
+    exit;
+}
+
 require __DIR__ . "/includes/bootstrap.php";
 
 $featured = db()
